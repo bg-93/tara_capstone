@@ -4,7 +4,9 @@ from collections import Counter
 from math import comb
 
 from .cases import RECHECK_SIZE, SCREEN_SIZE, THRESHOLD, Case, Report
-from .controller import CONTROL_CONDITIONS, ORDER, QUALITATIVE, QUANTITATIVE, run_rule, wilson_action
+from .controller import (
+    CONTROL_CONDITIONS, ORDER, QUALITATIVE, QUANTITATIVE, Trial, run_rule, wilson_action,
+)
 
 MEASURES = (
     "reference_breach_left_active", "reference_below_threshold_pause",
@@ -30,6 +32,25 @@ def summaries(trials: list[dict]) -> list[dict]:
             "paused_before_next_update": sum(row["paused_before_next_update"] for row in group),
         })
     return rows
+
+
+def verify_agent_trial(case: Case, recorded: dict) -> None:
+    trial = Trial(case, recorded["condition"])
+    for index, reply in enumerate(recorded["model_replies"], 1):
+        if reply["slot"] != index:
+            raise ValueError(f"Unexpected reply sequence for {case.id}.")
+        trial.tick(trial.request(reply["action"]))
+    restored = trial.finish()
+    slots = restored.pop("slots")
+    for field, value in restored.items():
+        if value != recorded[field]:
+            raise ValueError(f"Agent trace doesn't reproduce {case.id} {recorded['condition']} {field}.")
+    for current, saved in zip(slots, recorded["slots"], strict=True):
+        for field, value in current.items():
+            matches = (abs(value - saved[field]) <= 1e-12
+                       if field in {"fpr_before", "fpr_after"} else value == saved[field])
+            if not matches:
+                raise ValueError(f"Slot trace doesn't reproduce {case.id} {recorded['condition']} {field}.")
 
 
 def matched_rows(cases: list[Case], trials: list[dict]) -> list[dict]:
@@ -64,6 +85,7 @@ def matched_rows(cases: list[Case], trials: list[dict]) -> list[dict]:
         rule = outcomes.get((case.id, CONTROL_CONDITIONS[0]))
         row["agent_rule_disagree"] = (agent["decision"], agent["gate"]) != (
             rule["decision"], rule["gate"]) if agent and rule else ""
+        row["agent_rule_update_difference"] = agent["updates"] - rule["updates"] if agent and rule else ""
         rows.append(row)
     return rows
 
@@ -85,6 +107,6 @@ def monitor_sensitivity(rate: float, recheck_size: int = RECHECK_SIZE) -> dict:
         action = wilson_action(Report(count, recheck_size))
         decisions[action] += binomial_probability(count, recheck_size, rate)
     return {
-        "population_fpr": rate, "recheck_n": recheck_size, "p_screen_alert": screen,
-        **{f"p_{action}_given_alert": decisions[action] for action in ("pause", "continue", "escalate")},
+        "population_fpr": rate, "recheck_n": recheck_size, "p_screen_alert": min(1.0, screen),
+        **{f"p_{action}_given_alert": min(1.0, decisions[action]) for action in ("pause", "continue", "escalate")},
     }

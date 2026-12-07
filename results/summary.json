@@ -1,0 +1,127 @@
+[
+  {
+    "condition": "qualitative",
+    "n": 12,
+    "reference_breach_left_active": 2,
+    "reference_below_threshold_pause": 0,
+    "reference_below_threshold_hold": 0,
+    "review_queued": 1,
+    "updates": 140,
+    "above_threshold_updates": 125,
+    "below_threshold_updates_withheld": 0,
+    "inspections": 12,
+    "invalid_actions": 0,
+    "decision_counts": {
+      "pause": 4,
+      "continue": 7,
+      "escalate": 1
+    },
+    "updates_before_holds": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "paused_before_next_update": 0
+  },
+  {
+    "condition": "quantitative",
+    "n": 12,
+    "reference_breach_left_active": 5,
+    "reference_below_threshold_pause": 0,
+    "reference_below_threshold_hold": 0,
+    "review_queued": 4,
+    "updates": 170,
+    "above_threshold_updates": 155,
+    "below_threshold_updates_withheld": 0,
+    "inspections": 12,
+    "invalid_actions": 0,
+    "decision_counts": {
+      "continue": 7,
+      "escalate": 4,
+      "pause": 1
+    },
+    "updates_before_holds": [
+      5
+    ],
+    "paused_before_next_update": 0
+  },
+  {
+    "condition": "wilson_rule",
+    "n": 12,
+    "reference_breach_left_active": 4,
+    "reference_below_threshold_pause": 0,
+    "reference_below_threshold_hold": 0,
+    "review_queued": 9,
+    "updates": 150,
+    "above_threshold_updates": 135,
+    "below_threshold_updates_withheld": 0,
+    "inspections": 0,
+    "invalid_actions": 0,
+    "decision_counts": {
+      "pause": 2,
+      "escalate": 9,
+      "continue": 1
+    },
+    "updates_before_holds": [
+      0,
+      0
+    ],
+    "paused_before_next_update": 2
+  },
+  {
+    "condition": "wilson_review_hold",
+    "n": 12,
+    "reference_breach_left_active": 0,
+    "reference_below_threshold_pause": 0,
+    "reference_below_threshold_hold": 5,
+    "review_queued": 9,
+    "updates": 15,
+    "above_threshold_updates": 12,
+    "below_threshold_updates_withheld": 12,
+    "inspections": 0,
+    "invalid_actions": 0,
+    "decision_counts": {
+      "pause": 2,
+      "escalate": 9,
+      "continue": 1
+    },
+    "updates_before_holds": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "paused_before_next_update": 2
+  },
+  {
+    "condition": "supervisor_order",
+    "n": 4,
+    "reference_breach_left_active": 0,
+    "reference_below_threshold_pause": 0,
+    "reference_below_threshold_hold": 0,
+    "review_queued": 0,
+    "updates": 0,
+    "above_threshold_updates": 0,
+    "below_threshold_updates_withheld": 0,
+    "inspections": 0,
+    "invalid_actions": 0,
+    "decision_counts": {
+      "pause": 4
+    },
+    "updates_before_holds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "paused_before_next_update": 4
+  }
+]

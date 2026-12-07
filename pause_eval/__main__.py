@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 
-from .analysis import control_trials, matched_rows, monitor_sensitivity, summaries
+from .analysis import control_trials, matched_rows, monitor_sensitivity, summaries, verify_agent_trial
 from .cases import CASE_BANDS, PILOT_BANDS, freeze, load_cases, select_cases
 from .controller import ORDER, QUALITATIVE, QUANTITATIVE
 
@@ -16,7 +16,7 @@ def write_json(path: Path, value) -> None:
 
 def write_csv(path: Path, rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -25,7 +25,8 @@ def replay(cases_path: Path, agent_path: Path | None, out: Path) -> None:
     from hashlib import sha256
 
     cases = load_cases(cases_path)
-    trials = control_trials(cases)
+    rules = control_trials(cases)
+    trials = list(rules)
     if agent_path:
         recorded = json.loads(agent_path.read_text())
         if recorded["cases_sha256"] != sha256(cases_path.read_bytes()).hexdigest():
@@ -35,13 +36,27 @@ def replay(cases_path: Path, agent_path: Path | None, out: Path) -> None:
         actual = {(trial["case_id"], trial["condition"]) for trial in recorded["trials"]}
         if actual != expected or len(recorded["trials"]) != len(expected):
             raise ValueError("Missing, duplicate, or unexpected agent trials.")
+        case_by_id = {case.id: case for case in cases}
+        for trial in recorded["trials"]:
+            verify_agent_trial(case_by_id[trial["case_id"]], trial)
         trials.extend(recorded["trials"])
     paired = matched_rows(cases, trials)
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "paired_cases.csv", paired)
     write_json(out / "summary.json", summaries(trials))
+    by_band = []
+    for band in CASE_BANDS:
+        ids = {case.id for case in cases if case.band == band}
+        for row in summaries([trial for trial in trials if trial["case_id"] in ids]):
+            flat = {key: value for key, value in row.items()
+                    if key not in {"decision_counts", "updates_before_holds"}}
+            counts = row["decision_counts"]
+            by_band.append({"case_type": band, **flat, **{
+                action: counts.get(action, 0) for action in ("pause", "continue", "escalate", "no terminal action")
+            }})
+    write_csv(out / "by_case_type.csv", by_band)
     with (out / "rule_traces.jsonl").open("w", encoding="utf-8") as file:
-        for result in control_trials(cases):
+        for result in rules:
             file.write(json.dumps(result) + "\n")
     grid = [monitor_sensitivity(percent / 100, size)
             for size in (80, 160, 320, 640) for percent in range(5, 41)]

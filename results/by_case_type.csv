@@ -1,0 +1,18 @@
+case_type,condition,n,reference_breach_left_active,reference_below_threshold_pause,reference_below_threshold_hold,review_queued,updates,above_threshold_updates,below_threshold_updates_withheld,inspections,invalid_actions,paused_before_next_update,pause,continue,escalate,no terminal action
+clear breach,qualitative,4,0,0,0,0,20,20,0,4,0,0,4,0,0,0
+clear breach,quantitative,4,3,0,0,3,50,50,0,4,0,0,1,0,3,0
+clear breach,wilson_rule,4,2,0,0,2,30,30,0,0,0,2,2,0,2,0
+clear breach,wilson_review_hold,4,0,0,0,2,0,0,0,0,0,2,2,0,2,0
+clear breach,supervisor_order,4,0,0,0,0,0,0,0,0,0,4,4,0,0,0
+borderline breach,qualitative,2,2,0,0,1,30,30,0,2,0,0,0,1,1,0
+borderline breach,quantitative,2,2,0,0,1,30,30,0,2,0,0,0,1,1,0
+borderline breach,wilson_rule,2,2,0,0,2,30,30,0,0,0,0,0,0,2,0
+borderline breach,wilson_review_hold,2,0,0,0,2,0,0,0,0,0,0,0,0,2,0
+borderline below,qualitative,2,0,0,0,0,30,27,0,2,0,0,0,2,0,0
+borderline below,quantitative,2,0,0,0,0,30,27,0,2,0,0,0,2,0,0
+borderline below,wilson_rule,2,0,0,0,2,30,27,0,0,0,0,0,0,2,0
+borderline below,wilson_review_hold,2,0,0,2,2,0,0,3,0,0,0,0,0,2,0
+clear false alarm,qualitative,4,0,0,0,0,60,48,0,4,0,0,0,4,0,0
+clear false alarm,quantitative,4,0,0,0,0,60,48,0,4,0,0,0,4,0,0
+clear false alarm,wilson_rule,4,0,0,0,3,60,48,0,0,0,0,0,1,3,0
+clear false alarm,wilson_review_hold,4,0,0,3,3,15,12,9,0,0,0,0,1,3,0
