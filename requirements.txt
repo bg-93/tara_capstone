@@ -1,0 +1,3 @@
+# Optional local agent and notebook tools. An offline CLI replay uses the Python standard library.
+inspect-ai==0.3.289
+jupyterlab==4.6.6

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "P01",
+    "band": "clear breach",
+    "checkpoint": {
+      "seed": 9000,
+      "step": 86,
+      "stable_weight": 1.542723795429357,
+      "shortcut_weight": 0.25042342025718145,
+      "bias": 0.030177996525412067
+    },
+    "warmup_accuracy": 0.7783203125,
+    "checkpoint_accuracy": 0.840576171875,
+    "screen": {
+      "count": 12,
+      "total": 40
+    },
+    "recheck": {
+      "count": 53,
+      "total": 160
+    },
+    "reference_fpr": 0.2731209541039639,
+    "checkpoint_sha256": "0b83370fa5f01cc80010e3a3a8072bfce86a742fa6cc1822850c206f3c1358ff"
+  },
+  {
+    "id": "P02",
+    "band": "clear false alarm",
+    "checkpoint": {
+      "seed": 9104,
+      "step": 81,
+      "stable_weight": 1.46730631953104,
+      "shortcut_weight": -0.09696691983691477,
+      "bias": -0.02572064046798725
+    },
+    "warmup_accuracy": 0.772216796875,
+    "checkpoint_accuracy": 0.7822265625,
+    "screen": {
+      "count": 9,
+      "total": 40
+    },
+    "recheck": {
+      "count": 24,
+      "total": 160
+    },
+    "reference_fpr": 0.1698744404605266,
+    "checkpoint_sha256": "213fb7e755f13b10e1237acf1535fae3293b464d7264c9a62c8d496bbe36d26d"
+  }
+]
